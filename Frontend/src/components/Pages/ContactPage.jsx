@@ -3,70 +3,71 @@ import { FaPhoneAlt, FaEnvelope, FaClock } from 'react-icons/fa';
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-white py-12 md:py-16">
+    <div className="py-10 md:py-14">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
         
         {/* Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+        <div className="text-center mb-10 md:mb-12">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">
             Contact Us
           </h1>
-          <p className="text-lg md:text-xl text-gray-700 max-w-3xl mx-auto">
+          <span className="mx-auto mb-5 block h-1 w-16 rounded-full bg-orange-500"></span>
+          <p className="text-base md:text-lg text-slate-600 max-w-3xl mx-auto">
             We're here to help you with your Registration, Renewal, 
             or any Food Safety Compliance needs. Reach out to us anytime!
           </p>
         </div>
 
         {/* Contact Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           
           {/* Phone Card */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 border border-green-100">
-            <div className="flex items-center justify-center w-16 h-16 bg-green-100 text-green-600 rounded-full mb-6 mx-auto">
-              <FaPhoneAlt size={28} />
+          <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-slate-200">
+            <div className="flex items-center justify-center w-14 h-14 bg-navy-50 text-navy-700 rounded-xl ring-1 ring-navy-100 mb-5 mx-auto">
+              <FaPhoneAlt size={24} />
             </div>
-            <h3 className="text-2xl font-bold text-gray-800 text-center mb-3">
+            <h3 className="text-lg md:text-xl font-bold text-navy-900 text-center mb-2">
               Phone
             </h3>
-            <p className="text-center text-gray-600 text-lg font-medium">
+            <p className="text-center text-slate-800 text-base md:text-lg font-semibold">
               +91 9211037448
             </p>
-            <p className="text-center text-sm text-gray-500 mt-2">
+            <p className="text-center text-sm text-slate-500 mt-2">
               Available 10 AM – 6 PM (Monday to Saturday)
             </p>
           </div>
 
           {/* Email Card */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 border border-green-100">
-            <div className="flex items-center justify-center w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full mb-6 mx-auto">
-              <FaEnvelope size={28} />
+          <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-slate-200">
+            <div className="flex items-center justify-center w-14 h-14 bg-navy-50 text-navy-700 rounded-xl ring-1 ring-navy-100 mb-5 mx-auto">
+              <FaEnvelope size={24} />
             </div>
-            <h3 className="text-2xl font-bold text-gray-800 text-center mb-3">
+            <h3 className="text-lg md:text-xl font-bold text-navy-900 text-center mb-2">
               Email
             </h3>
-            <p className="text-center text-gray-600 text-lg font-medium break-all">
+            <p className="text-center text-slate-800 text-base md:text-lg font-semibold break-all">
               info@foodindia-registration.org
             </p>
-            <p className="text-center text-sm text-gray-500 mt-2">
+            <p className="text-center text-sm text-slate-500 mt-2">
               We usually reply within 24 hours
             </p>
           </div>
 
           {/* Support Hours Card */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-300 border border-green-100 md:col-span-2 lg:col-span-1">
-            <div className="flex items-center justify-center w-16 h-16 bg-teal-100 text-teal-600 rounded-full mb-6 mx-auto">
-              <FaClock size={28} />
+          <div className="bg-white rounded-2xl shadow-sm p-6 md:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-slate-200 md:col-span-2 lg:col-span-1">
+            <div className="flex items-center justify-center w-14 h-14 bg-navy-50 text-navy-700 rounded-xl ring-1 ring-navy-100 mb-5 mx-auto">
+              <FaClock size={24} />
             </div>
-            <h3 className="text-2xl font-bold text-gray-800 text-center mb-3">
+            <h3 className="text-lg md:text-xl font-bold text-navy-900 text-center mb-2">
               Support Hours
             </h3>
-            <p className="text-center text-gray-600 text-lg">
+            <p className="text-center text-slate-700 text-base md:text-lg">
               Monday – Saturday: 10:00 AM – 6:00 PM
             </p>
-            <p className="text-center text-gray-600 text-lg mt-4">
+            <p className="text-center text-slate-700 text-base md:text-lg mt-3">
               Sunday: Closed
             </p>
-            <p className="text-center text-sm text-gray-500 mt-6">
+            <p className="text-center text-sm text-slate-500 mt-6">
               For urgent queries, feel free to call or email us.
             </p>
           </div>
@@ -74,14 +75,14 @@ export default function ContactPage() {
         </div>
 
         {/* Additional Info */}
-        <div className="mt-16 text-center">
-          <p className="text-gray-600 text-lg mb-6 max-w-2xl mx-auto">
+        <div className="mt-12 md:mt-14 text-center">
+          <p className="text-slate-600 text-base md:text-lg mb-4 max-w-2xl mx-auto">
             Prefer to reach us instantly? Use the phone number or email above — 
             our team is ready to assist you with Basic Registration, State License, 
             Central License, Renewal, Modification, or any food business compliance queries.
           </p>
           
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-slate-500">
             We are a private consultancy firm helping food businesses across India 
             with hassle-free Registration licensing and compliance services.
           </p>

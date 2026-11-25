@@ -1,108 +1,107 @@
 // src/components/Header/HeaderTop.jsx
 import { Link } from 'react-router-dom';
+import { FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 import Logo from "../../Assest/Logo.png";
 import Swach from "../../Assest/swach.png";
 
+const NOTICE_TEXT =
+  "A MANUFACTURER OF THE PACKED FOOD PRODUCTS AND IMPORT, EXPORT, E-COMMERCE ARE NOT ELIGIBLE FOR REGISTRATION.";
+
 export default function HeaderTop({ handleScroll }) {
   return (
-  <div className="bg-gradient-to-b from-[#FFB07A] via-[#FFD1A6] to-[#6BCF8B] text-white shadow-lg">
-    <div className="bg-gradient-to-r from-[#FFB07A]/60 via-[#FFD1A6]/60 to-[#6BCF8B]/60 text-white text-xs sm:text-sm py-2 sm:py-3">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-center sm:text-left">
+    <header className="bg-white">
+      {/* Top contact bar */}
+      <div className="bg-navy-900 text-slate-200 text-xs sm:text-[13px]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-6">
             <a
               href="mailto:info@india-iecregistration.org"
-              className="flex items-center gap-2 hover:text-orange-100 transition-colors"
+              className="flex items-center gap-2 hover:text-white transition-colors"
             >
-              <span>📧</span>
+              <FaEnvelope className="text-orange-400 text-[13px]" />
               info@foodindia-registration.org
             </a>
-            <span className="hidden sm:inline text-white/60">|</span>
             <a
               href="tel:+919211037448"
-              className="flex items-center gap-2 hover:text-orange-100 transition-colors"
+              className="flex items-center gap-2 hover:text-white transition-colors"
             >
-              <span>📞</span>
+              <FaPhoneAlt className="text-orange-400 text-[12px]" />
               +91-9211037448
             </a>
           </div>
 
-          <div className="flex gap-4 sm:gap-6 mt-1 sm:mt-0 font-medium">
+          <div className="flex items-center gap-5 font-medium">
             <Link
               to="#benefits"
               onClick={(e) => handleScroll(e, "#benefits")}
-              className="hover:text-[#FFECD1] transition-colors"
+              className="hover:text-white transition-colors"
             >
               Benefits
             </Link>
             <Link
               to="#faq"
               onClick={(e) => handleScroll(e, "#faq")}
-              className="hover:text-[#FFECD1] transition-colors"
+              className="hover:text-white transition-colors"
             >
               FAQs
             </Link>
-            <Link to="/contact" className="hover:text-[#FFECD1] transition-colors">
+            <Link to="/contact" className="hover:text-white transition-colors">
               Contact Us
             </Link>
           </div>
         </div>
       </div>
 
-{/* Marquee */}
-<div className="bg-gradient-to-r from-[#FF671F] via-[#FF8C3A] to-[#138808] text-white">
-  <div className="marquee-container relative w-full h-6 sm:h-8 overflow-hidden flex items-center">
-    
-    <div className="marquee flex whitespace-nowrap text-xs sm:text-sm md:text-base font-medium tracking-wide animate-marquee">
-      
-      <span className="px-6 sm:px-10 md:px-14 text-center">
-        A MANUFACTURER OF THE PACKED FOOD PRODUCTS AND IMPORT, EXPORT, E-COMMERCE ARE NOT ELIGIBLE FOR REGISTRATION.
-      </span>
-
-      <span className="px-6 sm:px-10 md:px-14 text-center">
-        A MANUFACTURER OF THE PACKED FOOD PRODUCTS AND IMPORT, EXPORT, E-COMMERCE ARE NOT ELIGIBLE FOR REGISTRATION.
-      </span>
-
-    </div>
-
-  </div>
-</div>
-
-      {/* Logo + Title + Swach */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 md:py-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-5 md:gap-8">
-          {/* Logo + Text */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 md:gap-6 text-center md:text-left">
-            <Link to="/">
-              <div className="relative group">
-                <img
-                  src={Logo}
-                  alt="IEC - Import Export Code India"
-                  className="w-32 h-20 xs:w-40 xs:h-24 sm:w-48 sm:h-28 md:w-56 md:h-32 lg:w-64 lg:h-36 object-contain drop-shadow-lg mx-auto md:mx-0"
-                />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FF8A4C]/40 to-[#2FA84F]/40 opacity-0 group-hover:opacity-70 transition-opacity duration-300 blur-xl"></div>
-              </div>
-            </Link>
-
-            <div>
-              <h1 className="text-xl xs:text-2xl sm:text-2.5xl md:text-3xl lg:text-4xl font-extrabold tracking-tight drop-shadow-lg leading-tight">
-                INDIA'S FOOD SAFETY LICENSE CONSULTANCY ONLINE PORTAL
-              </h1>
-              <p className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold mt-0.5 opacity-90">
-                भारतीय खाद्य सुरक्षा लाइसेंस कंसल्टेंसी ऑनलाइन पोर्टल
-              </p>
+      {/* Notice ticker */}
+      <div className="bg-orange-50 border-b border-orange-100">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3">
+          <span className="shrink-0 rounded bg-orange-600 px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white">
+            Notice
+          </span>
+          <div className="marquee-container relative flex-1 overflow-hidden">
+            <div className="marquee inline-flex whitespace-nowrap text-xs sm:text-sm font-medium text-orange-900">
+              <span className="mx-10">{NOTICE_TEXT}</span>
+              <span className="mx-10">{NOTICE_TEXT}</span>
             </div>
-          </div>
-
-          {/* Swach */}
-          <div className="hidden md:block relative group">
-            <img
-              src={Swach}
-              alt="Swachh Bharat - Global Trade India"
-              className="w-32 h-20 xs:w-40 xs:h-24 sm:w-48 sm:h-28 md:w-56 md:h-32 lg:w-64 lg:h-36 object-contain"
-            />
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Logo + Title + Swach */}
+      <div className="border-b border-slate-200">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8">
+            <Link
+              to="/"
+              className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 text-center sm:text-left"
+            >
+              <img
+                src={Logo}
+                alt="Food Registration Portal"
+                className="shrink-0 h-16 sm:h-20 lg:h-24 w-auto object-contain"
+              />
+
+              <div className="sm:border-l sm:border-slate-200 sm:pl-6">
+                <h1 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold tracking-tight leading-tight text-navy-900">
+                  INDIA'S FOOD SAFETY LICENSE CONSULTANCY ONLINE PORTAL
+                </h1>
+                <p className="mt-1 text-xs sm:text-sm lg:text-base font-semibold text-slate-600">
+                  भारतीय खाद्य सुरक्षा लाइसेंस कंसल्टेंसी ऑनलाइन पोर्टल
+                </p>
+              </div>
+            </Link>
+
+            {/* Swachh Bharat - mobile par hidden */}
+            <div className="hidden md:block shrink-0">
+              <img
+                src={Swach}
+                alt="Swachh Bharat"
+                className="h-14 lg:h-20 w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }

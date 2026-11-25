@@ -1,22 +1,23 @@
 // src/components/Pages/RefundPolicyPage.jsx
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-white py-12 md:py-16">
+    <div className="py-10 md:py-14">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
 
         {/* Header */}
-        <div className="text-center mb-12 md:mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+        <div className="text-center mb-10 md:mb-12">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">
             Refund Policy
           </h1>
-          <p className="text-lg md:text-xl text-gray-700">
+          <span className="mx-auto mb-5 block h-1 w-16 rounded-full bg-orange-500"></span>
+          <p className="text-sm md:text-base text-slate-500">
             Last Updated: March 07, 2026
           </p>
         </div>
 
         {/* Summary Banner */}
-        <div className="bg-gradient-to-r from-green-100 to-emerald-100 border-l-4 border-green-600 p-6 md:p-8 rounded-xl mb-12 text-gray-800 shadow-md">
-          <p className="text-lg font-semibold mb-3">
+        <div className="bg-orange-50 border border-orange-200 border-l-4 border-l-orange-500 p-6 md:p-8 rounded-xl mb-10 text-slate-800">
+          <p className="text-base md:text-lg font-bold text-navy-900 mb-2">
             Quick Summary
           </p>
 
@@ -33,36 +34,36 @@ export default function RefundPolicyPage() {
         </div>
 
         {/* Main Policy */}
-        <div className="space-y-10">
+        <div className="space-y-6 md:space-y-8">
 
           {/* Refund Commitment */}
-          <section className="bg-white rounded-xl shadow-md p-6 md:p-8 border border-gray-200">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+          <section className="bg-white rounded-xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-4">
               Refund Commitment
             </h2>
 
-            <p className="text-gray-700 leading-relaxed mb-4">
+            <p className="text-slate-700 leading-relaxed mb-4">
               You can easily reach us with your grievance. Our refund department will assess the matter and if it finds
               non-catering of services on our part, we will gladly refund your payment within 
               <strong> 7 working days</strong> from the date of refund request.
             </p>
 
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-slate-700 leading-relaxed">
               We follow a <strong>money-back guarantee policy</strong> if we are unable to process your 
              registration or licensing service as committed by us.
             </p>
           </section>
 
           {/* Important Notes */}
-          <section className="bg-white rounded-xl shadow-md p-6 md:p-8 border border-gray-200">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+          <section className="bg-white rounded-xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-5">
               Important Notes
             </h2>
 
-            <ul className="space-y-4 text-gray-700">
+            <ul className="space-y-4 text-slate-700">
 
               <li className="flex items-start gap-3">
-                <span className="text-green-600 text-xl font-bold mt-1">•</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"></span>
                 <span>
                   <strong>No refund shall be issued</strong> if you have already availed any complimentary
                   service or discount offer attached to the paid service.
@@ -70,7 +71,7 @@ export default function RefundPolicyPage() {
               </li>
 
               <li className="flex items-start gap-3">
-                <span className="text-green-600 text-xl font-bold mt-1">•</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"></span>
                 <span>
                   <strong>INR 300 administrative charges</strong> will be deducted if the application cannot
                   be processed due to non-submission of required documents, non-cooperation, or failure to
@@ -79,7 +80,7 @@ export default function RefundPolicyPage() {
               </li>
 
               <li className="flex items-start gap-3">
-                <span className="text-green-600 text-xl font-bold mt-1">•</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"></span>
                 <span>
                   <strong>No refund</strong> shall be issued if the application has been processed as per 
                   government guidelines but the certificate issuance is delayed by 
@@ -88,7 +89,7 @@ export default function RefundPolicyPage() {
               </li>
 
               <li className="flex items-start gap-3">
-                <span className="text-green-600 text-xl font-bold mt-1">•</span>
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500"></span>
                 <span>
                   Any <strong>government fee, challan, or statutory charges</strong> paid during the
                   processing of registration will be deducted from the refund amount.
@@ -99,16 +100,16 @@ export default function RefundPolicyPage() {
           </section>
 
           {/* Refund Request */}
-          <section className="bg-white rounded-xl shadow-md p-6 md:p-8 border border-gray-200">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+          <section className="bg-white rounded-xl shadow-sm p-6 md:p-8 border border-slate-200">
+            <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-4">
               How to Request a Refund
             </h2>
 
-            <p className="text-gray-700 leading-relaxed mb-4">
+            <p className="text-slate-700 leading-relaxed mb-4">
               If you believe you are eligible for a refund:
             </p>
 
-            <ol className="list-decimal pl-6 space-y-3 text-gray-700">
+            <ol className="list-decimal pl-6 space-y-3 text-slate-700 marker:font-semibold marker:text-orange-600">
               <li>
                 Contact us via email at <strong>info@foodindia-registration.org</strong> or call 
                 <strong> +91-9211037448</strong>.
@@ -130,8 +131,8 @@ export default function RefundPolicyPage() {
           </section>
 
           {/* Final Note */}
-          <section className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-8 text-center border border-green-200">
-            <p className="text-lg text-gray-800 font-medium">
+          <section className="bg-navy-50 rounded-xl p-6 md:p-8 text-center border border-navy-100">
+            <p className="text-base md:text-lg text-navy-900 font-medium">
               We value your trust and are committed to providing transparent and reliable 
               consultancy services for registration and compliance.
             </p>

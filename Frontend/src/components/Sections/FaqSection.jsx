@@ -4,16 +4,19 @@ export default function FSSAIFAQSection() {
   return (
     <section
       id="faq"
-      className="py-16 md:py-24 bg-gradient-to-br from-orange-50 via-white to-green-50"
+      className="py-2 md:py-4"
     >
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full">
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center text-gray-800 mb-10">
-          Food Registration – Frequently Asked Questions
-        </h2>
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight max-w-4xl mx-auto">
+            Food Registration – Frequently Asked Questions
+          </h2>
+          <span className="mx-auto mt-4 block h-1 w-16 rounded-full bg-orange-500"></span>
+        </div>
 
         {/* Intro */}
-        <div className="max-w-4xl mx-auto text-center text-gray-600 mb-16 leading-relaxed">
+        <div className="max-w-3xl mx-auto text-center text-slate-600 text-sm md:text-base mb-10 md:mb-12 leading-relaxed">
           <p>
             Food safety is extremely important because it directly impacts
             public health. In India, the Food Safety and Standards Authority of
@@ -24,9 +27,9 @@ export default function FSSAIFAQSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 items-start gap-4 lg:gap-6">
           {/* LEFT COLUMN */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {[
               {
                 title:
@@ -39,7 +42,7 @@ export default function FSSAIFAQSection() {
                 content: (
                   <>
                     <p>FSSAI issues three types of licenses:</p>
-                    <ul className="list-disc pl-6 mt-2 space-y-1">
+                    <ul className="list-disc pl-6 mt-2 space-y-1 marker:text-orange-500">
                       <li>
                         <b>Basic Registration:</b> Up to ₹12 lakh turnover
                       </li>
@@ -64,7 +67,7 @@ export default function FSSAIFAQSection() {
                 content: (
                   <>
                     <p>The Food Safety and Standards Act, 2006 replaced:</p>
-                    <ul className="list-disc pl-6 mt-2 space-y-1">
+                    <ul className="list-disc pl-6 mt-2 space-y-1 marker:text-orange-500">
                       <li>Prevention of Food Adulteration Act, 1954</li>
                       <li>Fruit Products Order, 1955</li>
                       <li>Meat Food Products Order, 1973</li>
@@ -90,16 +93,16 @@ export default function FSSAIFAQSection() {
             ].map((faq, i) => (
               <details
                 key={i}
-                className="group bg-white border border-green-100 rounded-2xl shadow-md hover:shadow-xl hover:bg-gradient-to-r hover:from-green-50 hover:to-orange-50 transition-all duration-300"
+                className="group bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300 hover:border-navy-200 hover:shadow-md open:border-navy-200 open:shadow-md"
               >
-                <summary className="flex justify-between items-center px-6 py-5 cursor-pointer font-semibold text-gray-800 border-l-4 border-green-600">
+                <summary className="flex items-center justify-between gap-4 px-5 py-4 md:px-6 list-none cursor-pointer rounded-xl group-open:rounded-b-none font-semibold text-[15px] md:text-base text-navy-900 transition-colors group-open:bg-navy-50">
                   {faq.title}
-                  <span className="text-2xl font-bold text-green-600 transform transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl leading-none text-navy-700 transition-all duration-300 group-open:rotate-45 group-open:bg-orange-600 group-open:text-white">
                     +
                   </span>
                 </summary>
 
-                <div className="px-6 pb-6 pt-2 text-gray-700 text-sm md:text-base leading-relaxed">
+                <div className="border-t border-slate-100 px-5 md:px-6 pb-5 pt-4 text-sm md:text-[15px] leading-relaxed text-slate-600">
                   {faq.content}
                 </div>
               </details>
@@ -107,7 +110,7 @@ export default function FSSAIFAQSection() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {[
               {
                 title: "Does FSSAI regulate GM or organic foods?",
@@ -122,7 +125,7 @@ export default function FSSAIFAQSection() {
               {
                 title: "What are FSSAI’s research responsibilities?",
                 content: (
-                  <ul className="list-disc pl-6 space-y-1">
+                  <ul className="list-disc pl-6 space-y-1 marker:text-orange-500">
                     <li>Improving food safety research methods</li>
                     <li>Developing new testing standards</li>
                     <li>Addressing emerging food safety risks</li>
@@ -149,16 +152,16 @@ export default function FSSAIFAQSection() {
             ].map((faq, i) => (
               <details
                 key={i}
-                className="group bg-white border border-green-100 rounded-2xl shadow-md hover:shadow-xl hover:bg-gradient-to-r hover:from-green-50 hover:to-orange-50 transition-all duration-300"
+                className="group bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300 hover:border-navy-200 hover:shadow-md open:border-navy-200 open:shadow-md"
               >
-                <summary className="flex justify-between items-center px-6 py-5 cursor-pointer font-semibold text-gray-800 border-l-4 border-green-600">
+                <summary className="flex items-center justify-between gap-4 px-5 py-4 md:px-6 list-none cursor-pointer rounded-xl group-open:rounded-b-none font-semibold text-[15px] md:text-base text-navy-900 transition-colors group-open:bg-navy-50">
                   {faq.title}
-                  <span className="text-2xl font-bold text-green-600 transform transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl leading-none text-navy-700 transition-all duration-300 group-open:rotate-45 group-open:bg-orange-600 group-open:text-white">
                     +
                   </span>
                 </summary>
 
-                <div className="px-6 pb-6 pt-2 text-gray-700 text-sm md:text-base leading-relaxed">
+                <div className="border-t border-slate-100 px-5 md:px-6 pb-5 pt-4 text-sm md:text-[15px] leading-relaxed text-slate-600">
                   {faq.content}
                 </div>
               </details>

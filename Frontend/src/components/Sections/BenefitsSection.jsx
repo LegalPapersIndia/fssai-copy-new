@@ -4,26 +4,29 @@ export default function FSSAIBenefitsSection() {
   return (
     <section
       id="benefits"
-      className="py-16 md:py-24 bg-gradient-to-br from-orange-50 via-white to-green-50"
+      className="py-2 md:py-4"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
+      <div className="w-full">
 
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-14 md:mb-20 text-gray-800 underline decoration-4 decoration-green-500 underline-offset-8">
-          Learn More About Food Registration
-        </h2>
+        <div className="text-center mb-10 md:mb-14">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight max-w-4xl mx-auto">
+            Learn More About Food Registration
+          </h2>
+          <span className="mx-auto mt-4 block h-1 w-16 rounded-full bg-orange-500"></span>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-12">
+        <div className="grid md:grid-cols-2 items-start gap-4 lg:gap-6">
 
           {/* LEFT COLUMN */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {[
               {
                 title: "How does the consumer benefit from the FSSAI?",
                 content: (
                   <>
                     <p>Consumer benefits include:</p>
-                    <ul className="list-disc pl-6 mt-3 space-y-1.5">
+                    <ul className="list-disc pl-6 mt-3 space-y-1.5 marker:text-orange-500">
                       <li>Availability of quality food</li>
                       <li>Better health standards</li>
                       <li>Reliable food safety information</li>
@@ -38,7 +41,7 @@ export default function FSSAIBenefitsSection() {
                 content: (
                   <>
                     <p>Operating without an FSSAI license violates the Food Safety and Standards Act, 2006.</p>
-                    <ul className="list-disc pl-6 mt-3 space-y-1.5">
+                    <ul className="list-disc pl-6 mt-3 space-y-1.5 marker:text-orange-500">
                       <li>Monetary fines up to ₹5 lakh</li>
                       <li>Business closure for repeated violations</li>
                       <li>Legal action including imprisonment in severe cases</li>
@@ -51,7 +54,7 @@ export default function FSSAIBenefitsSection() {
                 content: (
                   <>
                     <p>FSSAI issues licenses based on annual turnover:</p>
-                    <ul className="list-disc pl-6 mt-3 space-y-1.5">
+                    <ul className="list-disc pl-6 mt-3 space-y-1.5 marker:text-orange-500">
                       <li>Basic Registration – Turnover below ₹12 lakh</li>
                       <li>State License – Turnover ₹12 lakh to ₹20 crore</li>
                       <li>Central License – Turnover above ₹20 crore</li>
@@ -69,7 +72,7 @@ export default function FSSAIBenefitsSection() {
                 content: (
                   <>
                     <p>FSSAI ensures food safety through:</p>
-                    <ul className="list-disc pl-6 mt-3 space-y-1.5">
+                    <ul className="list-disc pl-6 mt-3 space-y-1.5 marker:text-orange-500">
                       <li>Quality ingredients</li>
                       <li>Safe food manufacturing processes</li>
                       <li>Proper packaging standards</li>
@@ -82,16 +85,16 @@ export default function FSSAIBenefitsSection() {
             ].map((item, index) => (
               <details
                 key={index}
-                className="group bg-white rounded-2xl shadow-md hover:shadow-xl hover:bg-gradient-to-r hover:from-green-50 hover:to-orange-50 transition-all duration-300 border border-green-100"
+                className="group bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300 hover:border-navy-200 hover:shadow-md open:border-navy-200 open:shadow-md"
               >
-                <summary className="flex justify-between items-center px-6 py-5 cursor-pointer font-semibold text-base md:text-lg text-gray-800 border-l-4 border-green-600">
+                <summary className="flex items-center justify-between gap-4 px-5 py-4 md:px-6 list-none cursor-pointer rounded-xl group-open:rounded-b-none font-semibold text-[15px] md:text-base text-navy-900 transition-colors group-open:bg-navy-50">
                   {item.title}
-                  <span className="text-3xl font-bold text-green-600 transform transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl leading-none text-navy-700 transition-all duration-300 group-open:rotate-45 group-open:bg-orange-600 group-open:text-white">
                     +
                   </span>
                 </summary>
 
-                <div className="px-6 pb-6 pt-3 text-gray-700 leading-relaxed text-[15px] md:text-base">
+                <div className="border-t border-slate-100 px-5 md:px-6 pb-5 pt-4 text-sm md:text-[15px] leading-relaxed text-slate-600">
                   {item.content}
                 </div>
               </details>
@@ -99,7 +102,7 @@ export default function FSSAIBenefitsSection() {
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="space-y-6">
+          <div className="space-y-4">
             {[
               {
                 title: "Is FSSAI registration mandatory for home-based food businesses?",
@@ -126,7 +129,7 @@ export default function FSSAIBenefitsSection() {
                 content: (
                   <>
                     <p>Yes. People can contact FSSAI through:</p>
-                    <ul className="list-disc pl-6 mt-3 space-y-1.5">
+                    <ul className="list-disc pl-6 mt-3 space-y-1.5 marker:text-orange-500">
                       <li>Telephone</li>
                       <li>Email</li>
                       <li>Online grievance portals</li>
@@ -137,16 +140,16 @@ export default function FSSAIBenefitsSection() {
             ].map((item, index) => (
               <details
                 key={index}
-                className="group bg-white rounded-2xl shadow-md hover:shadow-xl hover:bg-gradient-to-r hover:from-green-50 hover:to-orange-50 transition-all duration-300 border border-green-100"
+                className="group bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300 hover:border-navy-200 hover:shadow-md open:border-navy-200 open:shadow-md"
               >
-                <summary className="flex justify-between items-center px-6 py-5 cursor-pointer font-semibold text-base md:text-lg text-gray-800 border-l-4 border-green-600">
+                <summary className="flex items-center justify-between gap-4 px-5 py-4 md:px-6 list-none cursor-pointer rounded-xl group-open:rounded-b-none font-semibold text-[15px] md:text-base text-navy-900 transition-colors group-open:bg-navy-50">
                   {item.title}
-                  <span className="text-3xl font-bold text-green-600 transform transition-transform duration-300 group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xl leading-none text-navy-700 transition-all duration-300 group-open:rotate-45 group-open:bg-orange-600 group-open:text-white">
                     +
                   </span>
                 </summary>
 
-                <div className="px-6 pb-6 pt-3 text-gray-700 leading-relaxed text-[15px] md:text-base">
+                <div className="border-t border-slate-100 px-5 md:px-6 pb-5 pt-4 text-sm md:text-[15px] leading-relaxed text-slate-600">
                   {item.content}
                 </div>
               </details>

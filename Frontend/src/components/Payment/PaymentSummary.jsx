@@ -4,9 +4,9 @@ import { useNavigate } from "react-router-dom";
 
 function Detail({ label, value }) {
   return (
-    <div className="flex flex-col sm:flex-row justify-between py-3 border-b border-gray-200 last:border-0">
-      <span className="font-semibold text-gray-700 min-w-[180px]">{label}:</span>
-      <span className="text-gray-900 font-medium break-words">{value || "—"}</span>
+    <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 py-3 border-b border-slate-200 last:border-0">
+      <span className="text-sm font-semibold text-slate-500 sm:min-w-[160px]">{label}:</span>
+      <span className="text-slate-900 font-medium break-words sm:text-right">{value || "—"}</span>
     </div>
   );
 }
@@ -78,10 +78,10 @@ export default function PaymentSummary() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center p-10 bg-white rounded-2xl shadow-xl max-w-md w-full">
-          <p className="text-red-600 text-xl font-semibold mb-4">{error}</p>
-          <p className="text-gray-600">Redirecting in a few seconds...</p>
+      <div className="min-h-[50vh] flex items-center justify-center px-4">
+        <div className="text-center p-8 md:p-10 bg-white rounded-2xl shadow-sm border border-slate-200 max-w-md w-full">
+          <p className="text-red-600 text-lg md:text-xl font-semibold mb-3">{error}</p>
+          <p className="text-slate-500 text-sm">Redirecting in a few seconds...</p>
         </div>
       </div>
     );
@@ -89,29 +89,30 @@ export default function PaymentSummary() {
 
   if (!formData) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-green-600"></div>
-        <p className="ml-4 text-gray-600 text-lg">Loading your details...</p>
+      <div className="min-h-[50vh] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-10 w-10 border-4 border-slate-200 border-t-orange-600"></div>
+        <p className="ml-4 text-slate-600 text-base md:text-lg">Loading your details...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-teal-50 to-cyan-50 py-12 px-4 sm:px-6 lg:px-12">
-      <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
-        
-        <div className="bg-gradient-to-r from-green-600 to-teal-700 text-white py-12 px-8 md:px-12 text-center">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">FSSAI Application Summary & Payment</h1>
-          <p className="text-lg md:text-xl opacity-90">Please review before proceeding</p>
+    <div className="px-4 sm:px-6 lg:px-8 xl:px-10 py-10 md:py-14">
+      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200">
+
+        <div className="bg-navy-900 text-white py-8 md:py-10 px-6 text-center">
+          <span className="mx-auto mb-4 block h-1 w-12 rounded-full bg-orange-500"></span>
+          <h1 className="text-2xl md:text-3xl font-bold mb-2">FSSAI Application Summary & Payment</h1>
+          <p className="text-sm md:text-base text-slate-300">Please review before proceeding</p>
         </div>
 
-        <div className="p-6 md:p-10 lg:p-12">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 mb-8 lg:mb-10 text-center">
+        <div className="p-5 sm:p-8 md:p-10">
+          <h2 className="text-xl md:text-2xl font-bold text-navy-900 mb-6 md:mb-8 text-center">
             Your Application Details
           </h2>
 
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            <div className="space-y-6 bg-gray-50 p-6 lg:p-8 rounded-2xl">
+          <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+            <div className="bg-slate-50 px-5 py-2 md:px-6 rounded-xl border border-slate-200">
               <Detail label="Application Type" value={getValue("ctl00$ContentPlaceHolder1$ddlApplicationType")} />
               <Detail label="Applicant Name" value={getValue("ctl00$ContentPlaceHolder1$txtName")} />
               <Detail label="Email" value={getValue("ctl00$ContentPlaceHolder1$txtEmail")} />
@@ -120,7 +121,7 @@ export default function PaymentSummary() {
               <Detail label="Nature of Business" value={getValue("ctl00$ContentPlaceHolder1$ddlNatureBusiness")} />
             </div>
 
-            <div className="space-y-6 bg-gray-50 p-6 lg:p-8 rounded-2xl">
+            <div className="bg-slate-50 px-5 py-2 md:px-6 rounded-xl border border-slate-200 self-start">
               <Detail
                 label="Full Address"
                 value={[
@@ -137,109 +138,111 @@ export default function PaymentSummary() {
           </div>
         </div>
 
-        <div className="p-6 md:p-10 lg:p-12 bg-white">
-          <div className="text-center mb-10 md:mb-14 lg:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight">
+        <div className="p-5 sm:p-8 md:p-10 bg-slate-50 border-t border-slate-200">
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-navy-900 tracking-tight">
               Choose Your Licence Type
             </h2>
-            <p className="mt-4 text-lg md:text-xl text-gray-600 max-w-4xl mx-auto">
+            <span className="mx-auto mt-4 block h-1 w-16 rounded-full bg-orange-500"></span>
+            <p className="mt-5 text-base md:text-lg text-slate-600 max-w-3xl mx-auto">
               Select based on your annual turnover and business scale
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 xl:gap-10">
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+
             {/* Basic Registration */}
-<div className="bg-white rounded-xl border border-gray-200 shadow hover:shadow-lg transition-all duration-300 flex flex-col h-full">
-  <div className="h-1.5 bg-emerald-600 rounded-t-xl"></div>
-  <div className="p-6 md:p-8 lg:p-9 flex flex-col flex-grow">
-    <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2 text-center">
-      Basic Registration
-    </h3>
-    <div className="flex justify-center mb-3">
-      <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 text-sm font-medium border border-emerald-200">
-        Turnover ≤ ₹12 Lakh
-      </span>
-    </div>
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full overflow-hidden">
+              <div className="h-1.5 bg-navy-800"></div>
+              <div className="p-6 md:p-7 flex flex-col flex-grow">
+                <h3 className="text-xl md:text-2xl font-bold text-navy-900 mb-3 text-center">
+                  Basic Registration
+                </h3>
+                <div className="flex justify-center mb-5">
+                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-navy-50 text-navy-700 text-sm font-semibold border border-navy-100">
+                    Turnover ≤ ₹12 Lakh
+                  </span>
+                </div>
 
-    <div className="mb-2 text-base">
-      <p className="text-gray-700 font-medium mb-2">Best for:</p>
-      <ul className="space-y-1 text-gray-600 list-disc pl-5 marker:text-emerald-600">
-        <li>Street vendors & hawkers</li>
-        <li>Small tea/snack stalls</li>
-        <li>Retailer,Wholesaler and Distributor</li>
-      </ul>
-    </div>
+                <div className="mb-5 text-base">
+                  <p className="text-slate-700 font-semibold mb-2">Best for:</p>
+                  <ul className="space-y-1 text-slate-600 text-sm md:text-base list-disc pl-5 marker:text-orange-500">
+                    <li>Street vendors & hawkers</li>
+                    <li>Small tea/snack stalls</li>
+                    <li>Retailer,Wholesaler and Distributor</li>
+                  </ul>
+                </div>
 
-    {/* New: Select validity with prices shown upfront */}
-    <div className="mt-1 mb-1">
-      <label className="block text-base font-medium text-gray-700 mb-1 text-center">
-        Choose validity period & pay
-      </label>
+                {/* Select validity with prices shown upfront */}
+                <div className="mb-2">
+                  <label className="block text-sm md:text-base font-semibold text-slate-700 mb-2 text-center">
+                    Choose validity period & pay
+                  </label>
 
-      <div className="space-y-1">
-        {paymentOptions.basic.map((opt, i) => (
-          <label
-            key={i}
-            className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors ${
-              selectedBasicOption === opt.validity
-                ? "border-emerald-500 bg-emerald-50"
-                : "border-gray-200 hover:bg-gray-50"
-            }`}
-          >
-            <div className="flex items-center">
-              <input
-                type="radio"
-                name="basicValidity"
-                value={opt.validity}
-                checked={selectedBasicOption === opt.validity}
-                onChange={() => setSelectedBasicOption(opt.validity)}
-                className="h-4 w-4 text-emerald-600 focus:ring-emerald-500 border-gray-300"
-              />
-              <span className="ml-3 text-gray-800 font-medium">
-                {opt.validity}
-              </span>
+                  <div className="space-y-2">
+                    {paymentOptions.basic.map((opt, i) => (
+                      <label
+                        key={i}
+                        className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors ${
+                          selectedBasicOption === opt.validity
+                            ? "border-navy-600 bg-navy-50 ring-1 ring-navy-600/20"
+                            : "border-slate-200 hover:bg-slate-50"
+                        }`}
+                      >
+                        <div className="flex items-center">
+                          <input
+                            type="radio"
+                            name="basicValidity"
+                            value={opt.validity}
+                            checked={selectedBasicOption === opt.validity}
+                            onChange={() => setSelectedBasicOption(opt.validity)}
+                            className="h-4 w-4 accent-orange-600"
+                          />
+                          <span className="ml-3 text-slate-800 font-medium text-sm md:text-base">
+                            {opt.validity}
+                          </span>
+                        </div>
+                        <span className="text-base md:text-lg font-bold text-navy-900">{opt.amount}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-auto pt-6 border-t border-slate-100 text-center">
+                  <button
+                    onClick={() => {
+                      const selected = paymentOptions.basic.find(opt => opt.validity === selectedBasicOption);
+                      if (selected) handlePay(selected.link);
+                    }}
+                    disabled={!selectedBasicOption}
+                    className={`w-full py-4 font-bold text-lg rounded-lg transition-all duration-200 ${
+                      selectedBasicOption
+                        ? "bg-orange-600 hover:bg-orange-700 text-white shadow-sm shadow-orange-600/30 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                        : "bg-slate-200 text-slate-500 cursor-not-allowed"
+                    }`}
+                  >
+                    {selectedBasicOption ? "Proceed to Payment" : "Select a validity first"}
+                  </button>
+                </div>
+              </div>
             </div>
-            <span className="text-lg font-bold text-emerald-700">{opt.amount}</span>
-          </label>
-        ))}
-      </div>
-    </div>
-
-    <div className="mt-auto pt-6 border-t border-gray-100 text-center">
-      <button
-        onClick={() => {
-          const selected = paymentOptions.basic.find(opt => opt.validity === selectedBasicOption);
-          if (selected) handlePay(selected.link);
-        }}
-        disabled={!selectedBasicOption}
-        className={`w-full py-5 font-bold text-xl rounded-xl transition-all shadow-lg transform hover:scale-[1.02] ${
-          selectedBasicOption
-            ? "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white hover:shadow-xl"
-            : "bg-gray-300 text-gray-500 cursor-not-allowed"
-        }`}
-      >
-        {selectedBasicOption ? "Proceed to Payment" : "Select a validity first"}
-      </button>
-    </div>
-  </div>
-</div>
 
             {/* State Licence – Recommended */}
-            <div className="bg-white rounded-xl border-2 border-amber-500 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col h-full relative md:scale-105 z-10">
-              <div className="h-1.5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-t-xl"></div>
-              <div className="p-6 md:p-8 lg:p-9 flex flex-col flex-grow">
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center">
+            <div className="bg-white rounded-2xl border-2 border-orange-500 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full relative md:scale-105 z-10 overflow-hidden">
+              <div className="h-1.5 bg-orange-600"></div>
+              <div className="p-6 md:p-7 flex flex-col flex-grow">
+                <h3 className="text-xl md:text-2xl font-bold text-navy-900 mb-3 text-center">
                   State Licence
                 </h3>
                 <div className="flex justify-center mb-5">
-                  <span className="inline-flex items-center px-5 py-2 rounded-full bg-amber-50 text-amber-800 text-base font-medium border border-amber-200">
+                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-orange-50 text-orange-800 text-sm font-semibold border border-orange-200">
                     ₹12 Lakh – ₹20 Crore
                   </span>
                 </div>
 
                 <div className="mb-8 text-base">
-                  <p className="text-gray-700 font-medium mb-3">Ideal for:</p>
-                  <ul className="space-y-2 text-gray-600 list-disc pl-5 marker:text-amber-600">
+                  <p className="text-slate-700 font-semibold mb-2">Ideal for:</p>
+                  <ul className="space-y-1.5 text-slate-600 text-sm md:text-base list-disc pl-5 marker:text-orange-500">
                     <li>Restaurants, cafes, dhabas</li>
                     <li>Hotels & catering services</li>
                     <li>Mid-scale manufacturers</li>
@@ -247,22 +250,22 @@ export default function PaymentSummary() {
                   </ul>
                 </div>
 
-                <div className="mt-auto pt-6 border-t border-gray-100 text-center">
-                  <div className="text-5xl lg:text-6xl font-black text-amber-700 mb-2">
+                <div className="mt-auto pt-6 border-t border-slate-100 text-center">
+                  <div className="text-4xl lg:text-5xl font-extrabold text-navy-900 mb-1">
                     {paymentOptions.state.amount}
                   </div>
-                  <p className="text-base text-gray-600 mb-5">
+                  <p className="text-sm md:text-base text-slate-500 mb-5">
                     One-time service fee
                   </p>
 
                   <button
                     onClick={() => handlePay(paymentOptions.state.link)}
-                    className="w-full py-5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold text-xl rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+                    className="w-full py-4 bg-orange-600 hover:bg-orange-700 text-white font-bold text-lg rounded-lg shadow-sm shadow-orange-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
                   >
                     Proceed to Payment
                   </button>
 
-                  <p className="text-sm text-gray-500 mt-5 italic">
+                  <p className="text-xs md:text-sm text-slate-500 mt-4">
                     + Govt. fee (depends on validity)
                   </p>
                 </div>
@@ -270,21 +273,21 @@ export default function PaymentSummary() {
             </div>
 
             {/* Central Licence */}
-            <div className="bg-white rounded-xl border border-teal-200 shadow hover:shadow-lg transition-all duration-300 flex flex-col h-full">
-              <div className="h-1.5 bg-teal-600 rounded-t-xl"></div>
-              <div className="p-6 md:p-8 lg:p-9 flex flex-col flex-grow">
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 text-center">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full overflow-hidden">
+              <div className="h-1.5 bg-navy-800"></div>
+              <div className="p-6 md:p-7 flex flex-col flex-grow">
+                <h3 className="text-xl md:text-2xl font-bold text-navy-900 mb-3 text-center">
                   Central Licence
                 </h3>
                 <div className="flex justify-center mb-5">
-                  <span className="inline-flex items-center px-5 py-2 rounded-full bg-teal-50 text-teal-800 text-base font-medium border border-teal-200">
+                  <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-navy-50 text-navy-700 text-sm font-semibold border border-navy-100">
                     Turnover {">"} ₹20 Crore
                   </span>
                 </div>
 
                 <div className="mb-8 text-base">
-                  <p className="text-gray-700 font-medium mb-3">Designed for:</p>
-                  <ul className="space-y-2 text-gray-600 list-disc pl-5 marker:text-teal-600">
+                  <p className="text-slate-700 font-semibold mb-2">Designed for:</p>
+                  <ul className="space-y-1.5 text-slate-600 text-sm md:text-base list-disc pl-5 marker:text-orange-500">
                     <li>Large food chains</li>
                     <li>Importers & exporters</li>
                     <li>Food e-commerce platforms</li>
@@ -292,22 +295,22 @@ export default function PaymentSummary() {
                   </ul>
                 </div>
 
-                <div className="mt-auto pt-6 border-t border-gray-100 text-center">
-                  <div className="text-5xl lg:text-6xl font-black text-teal-700 mb-2">
+                <div className="mt-auto pt-6 border-t border-slate-100 text-center">
+                  <div className="text-4xl lg:text-5xl font-extrabold text-navy-900 mb-1">
                     {paymentOptions.central.amount}
                   </div>
-                  <p className="text-base text-gray-600 mb-5">
+                  <p className="text-sm md:text-base text-slate-500 mb-5">
                     One-time service fee
                   </p>
 
                   <button
                     onClick={() => handlePay(paymentOptions.central.link)}
-                    className="w-full py-5 bg-gradient-to-r from-teal-600 to-cyan-700 hover:from-teal-700 hover:to-cyan-800 text-white font-bold text-xl rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+                    className="w-full py-4 bg-orange-600 hover:bg-orange-700 text-white font-bold text-lg rounded-lg shadow-sm shadow-orange-600/30 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
                   >
                     Proceed to Payment
                   </button>
 
-                  <p className="text-sm text-gray-500 mt-5 italic">
+                  <p className="text-xs md:text-sm text-slate-500 mt-4">
                     + Govt. fee (depends on validity)
                   </p>
                 </div>
@@ -317,10 +320,10 @@ export default function PaymentSummary() {
         </div>
 
         {/* Edit Button */}
-        <div className="mt-12 pb-12 flex justify-center">
+        <div className="pt-8 pb-10 flex justify-center bg-white">
           <button
             onClick={handleEdit}
-            className="px-16 py-5 bg-gray-700 hover:bg-gray-800 text-white font-bold text-lg rounded-full shadow-xl transition-all hover:shadow-2xl"
+            className="px-8 py-3 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
           >
             ← Edit Details
           </button>

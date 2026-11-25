@@ -7,7 +7,7 @@ import {
   Navigate,
 } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { FaArrowUp } from "react-icons/fa";
+import { FaArrowUp, FaInfoCircle } from "react-icons/fa";
 
 import TopBar from "./components/Header/HeaderTop";
 import Navbar from "./components/Header/Navbar";
@@ -62,17 +62,20 @@ function ProtectedRoute({ children }) {
 // ✅ Private Consultancy Marquee
 function PrivateConsultancyMarquee() {
   return (
-    <div className="bg-gradient-to-r from-green-700 to-teal-800 text-white py-2.5 shadow-md overflow-hidden z-10">
-      <div className="marquee-container relative w-full">
-        <div className="marquee inline-flex whitespace-nowrap text-sm font-medium tracking-wide animate-marquee">
-          <span className="mx-16">
-             ⚠️ This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASQUES</b> . Portal fees are consultancy in
-            nature.
-          </span>
-            <span className="mx-16">
-              ⚠️ This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASQUES</b> . Portal fees are consultancy in
+    <div className="bg-navy-50 border-b border-navy-100 text-navy-800">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3">
+        <FaInfoCircle className="shrink-0 text-orange-600" size={14} />
+        <div className="marquee-container relative flex-1 overflow-hidden">
+          <div className="marquee inline-flex whitespace-nowrap text-xs sm:text-sm font-medium tracking-wide">
+            <span className="mx-12">
+              This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASQUES</b> . Portal fees are consultancy in
               nature.
-          </span>
+            </span>
+            <span className="mx-12">
+              This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASQUES</b> . Portal fees are consultancy in
+              nature.
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -94,9 +97,9 @@ function BackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-green-500 to-teal-600 hover:from-teal-600 hover:to-green-700 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110"
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-navy-900 text-white shadow-lg ring-1 ring-white/10 transition-all duration-300 hover:bg-orange-600 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-orange-400"
     >
-      <FaArrowUp size={22} />
+      <FaArrowUp size={16} />
     </button>
   );
 }
@@ -106,7 +109,7 @@ function AppContent() {
   const isHome = location.pathname === "/";
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <ClearStorageOnLoad />
       <TopBar />
 
@@ -145,7 +148,7 @@ function AppContent() {
 
       {/* HeroCarousel with reduced gap - Only on Home */}
       {isHome && (
-        <div className="-mt-4 md:-mt-5 lg:-mt-6">
+        <div>
           <HeroCarousel />
         </div>
       )}
@@ -162,9 +165,9 @@ function AppContent() {
           <Route
             path="/"
             element={
-              <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10 md:py-12">
-                <div className="mx-auto max-w-screen-2xl mt-10">
-                  <div className="grid lg:grid-cols-3 gap-6 lg:gap-10">
+              <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 pb-10 md:pt-10 md:pb-14">
+                <div className="mx-auto max-w-screen-2xl">
+                  <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
                     <div className="lg:col-span-2">
                       <FssaiRegistrationForm />
                     </div>
@@ -174,7 +177,7 @@ function AppContent() {
                   </div>
                 </div>
 
-                <div className="mx-auto max-w-screen-2xl mt-16 space-y-20">
+                <div className="mx-auto max-w-screen-2xl mt-14 md:mt-20 space-y-16 md:space-y-24">
                   <ProcedureSection />
                   <FSSAITrainingWebinarSection />
                   <BenefitsSection />
@@ -207,8 +210,8 @@ function AppContent() {
           <Route
             path="*"
             element={
-              <div className="min-h-[60vh] flex items-center justify-center">
-                <h1 className="text-4xl font-bold text-gray-700">
+              <div className="min-h-[60vh] flex items-center justify-center px-4">
+                <h1 className="text-3xl md:text-5xl font-extrabold text-navy-900 text-center tracking-tight">
                   404 — Page Not Found
                 </h1>
               </div>

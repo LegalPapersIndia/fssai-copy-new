@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import FormField from "./FormField";
 import GradientButton from "../common/GradientButton";
+import { FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
 
 const applicationTypes = ["Registration", "Modification", "Renewal"];
 
@@ -335,51 +336,71 @@ try {
   };
 
   return (
-    <div id="registration-form" className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200/80 max-w-4xl mx-auto">
-      <div className="bg-gradient-to-r from-green-700 to-emerald-900 text-white py-6 text-center text-2xl md:text-3xl font-bold tracking-wide shadow-md">
-        REGISTRATION FORM
+    <div id="registration-form" className="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200">
+      <div className="bg-navy-900 px-6 py-5 md:px-10 flex items-center gap-4">
+        <span className="h-8 w-1.5 rounded-full bg-orange-500"></span>
+        <h2 className="text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-white">
+          REGISTRATION FORM
+        </h2>
       </div>
 
-      <form onSubmit={handleSubmit} className="p-6 md:p-10 lg:p-12 space-y-8">
+      <form onSubmit={handleSubmit} className="p-5 sm:p-8 lg:p-10 space-y-6 md:space-y-8">
         {formAlert && (
-          <div className={`p-5 rounded-xl border-l-4 shadow-sm ${
-            formAlert.type === "success" ? "bg-green-50 border-green-500 text-green-800" : "bg-red-50 border-red-500 text-red-800"
-          }`}>
-            <strong className="block mb-1">{formAlert.type === "success" ? "Success!" : "Error!"}</strong>
-            {formAlert.message}
+          <div
+            role="alert"
+            className={`flex items-start gap-3 rounded-lg border p-4 text-sm ${
+              formAlert.type === "success"
+                ? "bg-green-50 border-green-200 text-green-800"
+                : "bg-red-50 border-red-200 text-red-800"
+            }`}
+          >
+            {formAlert.type === "success" ? (
+              <FaCheckCircle className="mt-0.5 shrink-0" />
+            ) : (
+              <FaExclamationCircle className="mt-0.5 shrink-0" />
+            )}
+            <div>
+              <strong className="block font-semibold">{formAlert.type === "success" ? "Success!" : "Error!"}</strong>
+              {formAlert.message}
+            </div>
           </div>
         )}
 
         {submitStatus.message && (
-          <div className={`p-5 rounded-xl border-l-4 text-center shadow-sm ${
-            submitStatus.type === "success" ? "bg-green-50 border-green-500 text-green-800" : "bg-red-50 border-red-500 text-red-800"
-          }`}>
+          <div
+            role="status"
+            className={`rounded-lg border p-4 text-center text-sm font-medium ${
+              submitStatus.type === "success"
+                ? "bg-green-50 border-green-200 text-green-800"
+                : "bg-red-50 border-red-200 text-red-800"
+            }`}
+          >
             {submitStatus.message}
           </div>
         )}
 
-        <FormField
-          label="1. Application Type (आवेदन का प्रकार)"
-          name="application_type"
-          type="select"
-          options={applicationTypes}
-          value={formData.application_type}
-          onChange={handleChange}
-          required
-          error={errors.application_type}
-        />
+        <div className="grid md:grid-cols-2 gap-x-6 gap-y-6">
+          <FormField
+            label="1. Application Type (आवेदन का प्रकार)"
+            name="application_type"
+            type="select"
+            options={applicationTypes}
+            value={formData.application_type}
+            onChange={handleChange}
+            required
+            error={errors.application_type}
+          />
 
-        <FormField
-          label="2. Applicant Name (आवेदक का नाम)"
-          name="applicant_name"
-          value={formData.applicant_name}
-          onChange={handleChange}
-          required
-          placeholder="Full name as per ID"
-          error={errors.applicant_name}
-        />
+          <FormField
+            label="2. Applicant Name (आवेदक का नाम)"
+            name="applicant_name"
+            value={formData.applicant_name}
+            onChange={handleChange}
+            required
+            placeholder="Full name as per ID"
+            error={errors.applicant_name}
+          />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormField
             label="3. Email ID (ईमेल आईडी)"
             name="email"
@@ -401,46 +422,49 @@ try {
             maxLength={10}
             error={errors.mobile}
           />
+
+          <FormField
+            label="5. Nature of Business (व्यापार की प्रकृति)"
+            name="nature_of_business"
+            type="select"
+            options={businessTypes}
+            value={formData.nature_of_business}
+            onChange={handleChange}
+            required
+            error={errors.nature_of_business}
+            className="md:col-span-2"
+          />
+
+          <FormField
+            label="6. Food Category (if applicable) (खाद्य श्रेणी)"
+            name="food_category"
+            type="select"
+            options={foodCategories}
+            value={formData.food_category}
+            onChange={handleChange}
+            placeholder="Select main food category (optional)"
+            className="md:col-span-2"
+          />
+
+          <FormField
+            label="7. Designation / Type of Organization (पदनाम / संगठन का प्रकार)"
+            name="designation"
+            type="select"
+            options={designationOptions}
+            value={formData.designation}
+            onChange={handleChange}
+            required
+            error={errors.designation}
+            className="md:col-span-2"
+          />
         </div>
 
-        <FormField
-          label="5. Nature of Business (व्यापार की प्रकृति)"
-          name="nature_of_business"
-          type="select"
-          options={businessTypes}
-          value={formData.nature_of_business}
-          onChange={handleChange}
-          required
-          error={errors.nature_of_business}
-        />
-
-        <FormField
-          label="6. Food Category (if applicable) (खाद्य श्रेणी)"
-          name="food_category"
-          type="select"
-          options={foodCategories}
-          value={formData.food_category}
-          onChange={handleChange}
-          placeholder="Select main food category (optional)"
-        />
-
-        <FormField
-          label="7. Designation / Type of Organization (पदनाम / संगठन का प्रकार)"
-          name="designation"
-          type="select"
-          options={designationOptions}
-          value={formData.designation}
-          onChange={handleChange}
-          required
-          error={errors.designation}
-        />
-
-        <div className="space-y-6 bg-gray-50 p-6 rounded-xl border border-gray-200">
-          <label className="block text-lg font-semibold text-gray-800">
+        <div className="space-y-5 rounded-xl border border-slate-200 bg-slate-50/70 p-5 md:p-6">
+          <p className="text-base font-bold text-navy-900">
             8. Premises Address (परिसर का पता)
-          </label>
+          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <FormField
               name="house_no"
               placeholder="House / Shop No. / Flat No."
@@ -455,7 +479,7 @@ try {
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 items-start gap-5">
             <FormField
               name="city"
               placeholder="City / Town / Village"
@@ -488,8 +512,8 @@ try {
           </div>
         </div>
 
-        <div className="pt-8 flex justify-center">
-          <GradientButton type="submit" disabled={loading} className="text-lg py-4 px-20">
+        <div className="pt-4 flex justify-center">
+          <GradientButton type="submit" disabled={loading} className="w-full sm:w-auto text-base py-4 sm:px-16">
             {loading ? "Processing..." : "Submit Application"}
           </GradientButton>
         </div>
