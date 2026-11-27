@@ -6,8 +6,8 @@ export default function GradientButton({ children, onClick, className = '', disa
       className={`
         inline-flex items-center justify-center gap-2
         px-8 py-3.5 rounded-lg font-semibold text-white tracking-wide
-        bg-orange-600 shadow-sm shadow-orange-600/30
-        hover:bg-orange-700 hover:shadow-md hover:-translate-y-0.5
+        bg-gradient-to-r from-orange-500 to-orange-600 shadow-sm shadow-orange-600/30
+        hover:from-orange-600 hover:to-orange-700 hover:shadow-md hover:-translate-y-0.5
         active:translate-y-0
         focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2
         transition-all duration-200

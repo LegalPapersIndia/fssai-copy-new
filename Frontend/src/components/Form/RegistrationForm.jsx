@@ -336,8 +336,8 @@ try {
   };
 
   return (
-    <div id="registration-form" className="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200">
-      <div className="bg-navy-900 px-6 py-5 md:px-10 flex items-center gap-4">
+    <div id="registration-form" className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200/80">
+      <div className="bg-gradient-to-r from-green-700 to-emerald-900 px-6 py-5 md:px-10 flex items-center gap-4">
         <span className="h-8 w-1.5 rounded-full bg-orange-500"></span>
         <h2 className="text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-white">
           REGISTRATION FORM
@@ -350,8 +350,8 @@ try {
             role="alert"
             className={`flex items-start gap-3 rounded-lg border p-4 text-sm ${
               formAlert.type === "success"
-                ? "bg-green-50 border-green-200 text-green-800"
-                : "bg-red-50 border-red-200 text-red-800"
+                ? "bg-green-50 border-green-500 text-green-800"
+                : "bg-red-50 border-red-500 text-red-800"
             }`}
           >
             {formAlert.type === "success" ? (
@@ -371,8 +371,8 @@ try {
             role="status"
             className={`rounded-lg border p-4 text-center text-sm font-medium ${
               submitStatus.type === "success"
-                ? "bg-green-50 border-green-200 text-green-800"
-                : "bg-red-50 border-red-200 text-red-800"
+                ? "bg-green-50 border-green-500 text-green-800"
+                : "bg-red-50 border-red-500 text-red-800"
             }`}
           >
             {submitStatus.message}
@@ -459,8 +459,8 @@ try {
           />
         </div>
 
-        <div className="space-y-5 rounded-xl border border-slate-200 bg-slate-50/70 p-5 md:p-6">
-          <p className="text-base font-bold text-navy-900">
+        <div className="space-y-5 rounded-xl border border-gray-200 bg-gray-50 p-5 md:p-6">
+          <p className="text-base font-bold text-gray-800">
             8. Premises Address (परिसर का पता)
           </p>
 

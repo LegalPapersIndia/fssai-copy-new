@@ -9,7 +9,7 @@ export default function Navbar({ navItems, handleScroll }) {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="bg-navy-900 shadow-lg sticky top-0 z-50">
+    <nav className="bg-gradient-to-r from-[#FF671F] via-[#FF8C3A] to-[#138808] shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
 
@@ -47,8 +47,8 @@ export default function Navbar({ navItems, handleScroll }) {
                   handleScroll(e, item.to);
                   closeMenu();
                 }}
-                className="relative px-2.5 xl:px-4 py-4 text-[12px] xl:text-[13px] 2xl:text-sm font-semibold tracking-wide text-slate-200 hover:text-white transition-colors
-                           after:absolute after:inset-x-2.5 xl:after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-orange-500
+                className="relative px-2.5 xl:px-4 py-4 text-[12px] xl:text-[13px] 2xl:text-sm font-semibold tracking-wide text-white hover:text-[#FFECD1] transition-colors
+                           after:absolute after:inset-x-2.5 xl:after:inset-x-4 after:bottom-0 after:h-0.5 after:bg-white
                            after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
               >
                 {item.label}
@@ -58,7 +58,7 @@ export default function Navbar({ navItems, handleScroll }) {
 
           {/* Mobile / Tablet Menu */}
           {isOpen && (
-            <div className="absolute top-full left-0 right-0 lg:hidden bg-navy-800 border-t border-navy-700 shadow-xl z-40 max-h-[70vh] overflow-y-auto">
+            <div className="absolute top-full left-0 right-0 lg:hidden bg-gradient-to-r from-[#FF671F] via-[#FF8C3A] to-[#138808] border-t border-white/20 shadow-xl z-40 max-h-[70vh] overflow-y-auto">
               <div className="flex flex-col py-2">
                 {navItems.map((item) => (
                   <Link
@@ -68,7 +68,7 @@ export default function Navbar({ navItems, handleScroll }) {
                       handleScroll(e, item.to);
                       closeMenu();
                     }}
-                    className="px-6 py-3.5 text-sm font-semibold tracking-wide text-slate-200 hover:text-white hover:bg-navy-700 border-l-4 border-transparent hover:border-orange-500 transition-colors"
+                    className="px-6 py-3.5 text-sm font-semibold tracking-wide text-white hover:text-[#FFECD1] hover:bg-white/20 border-l-4 border-transparent hover:border-white transition-colors"
                   >
                     {item.label}
                   </Link>

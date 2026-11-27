@@ -3,18 +3,6 @@
 
 @theme {
   --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  --color-navy-50: #f3f6fb;
-  --color-navy-100: #e3eaf5;
-  --color-navy-200: #c5d3ea;
-  --color-navy-300: #9db5da;
-  --color-navy-400: #6c8dc4;
-  --color-navy-500: #4770ad;
-  --color-navy-600: #1e4a8a;
-  --color-navy-700: #173b72;
-  --color-navy-800: #112c56;
-  --color-navy-900: #0b1f3a;
-  --color-navy-950: #07142a;
 }
 
 html {
@@ -23,8 +11,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: #f9fafb;
+  color: #1f2937;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -65,8 +53,8 @@ body {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 9999px;
-  background: #e3eaf5;
-  color: #112c56;
+  background: #dcfce7;
+  color: #166534;
   font-size: 0.75rem;
   font-weight: 700;
 }

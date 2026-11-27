@@ -42,7 +42,7 @@ export default function HeroCarousel() {
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-6 md:pt-8">
-      <div className="relative mx-auto w-full max-w-screen-2xl h-64 sm:h-80 md:h-[420px] lg:h-[500px] overflow-hidden rounded-2xl shadow-xl ring-1 ring-slate-900/10 bg-navy-900">
+      <div className="relative mx-auto w-full max-w-screen-2xl h-64 sm:h-80 md:h-[420px] lg:h-[500px] overflow-hidden rounded-2xl shadow-xl ring-1 ring-gray-900/10 bg-gray-900">
 
         {/* Slides */}
         {slides.map((slide, index) => (
@@ -58,8 +58,8 @@ export default function HeroCarousel() {
               className="w-full h-full object-cover"
             />
 
-            {/* Navy Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/50 to-navy-900/15 flex items-end">
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent flex items-end">
               <div className="px-5 sm:px-8 md:px-12 pb-24 md:pb-20 max-w-3xl">
                 <span className="block mb-3 h-1 w-12 rounded-full bg-orange-500"></span>
                 <h2 className="text-white text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight drop-shadow-lg leading-tight">
@@ -71,9 +71,9 @@ export default function HeroCarousel() {
         ))}
 
         {/* Bottom Notice Marquee */}
-        <div className="absolute bottom-0 left-0 right-0 z-20 bg-navy-950/85 backdrop-blur-sm border-t border-white/10 text-white">
+        <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-r from-orange-400/70 via-white/40 to-green-500/70 backdrop-blur-sm border-t border-white/10 text-white">
           <div className="flex items-center gap-3 px-4 sm:px-6 py-2.5">
-            <span className="shrink-0 rounded bg-orange-600 px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+            <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FF671F]">
               Important
             </span>
             <div className="marquee-container relative flex-1 overflow-hidden">
@@ -93,8 +93,8 @@ export default function HeroCarousel() {
               onClick={() => setCurrentIndex(idx)}
               className={`h-2 rounded-full transition-all duration-300 ${
                 idx === currentIndex
-                  ? "w-8 bg-orange-500"
-                  : "w-2 bg-white/60 hover:bg-white"
+                  ? "w-8 bg-white"
+                  : "w-2 bg-white/60 hover:bg-white/90"
               }`}
               aria-label={`Go to slide ${idx + 1}`}
             />

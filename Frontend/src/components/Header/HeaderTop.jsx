@@ -9,23 +9,23 @@ const NOTICE_TEXT =
 
 export default function HeaderTop({ handleScroll }) {
   return (
-    <header className="bg-white">
+    <header className="bg-gradient-to-b from-[#FFB07A] via-[#FFD1A6] to-[#6BCF8B] text-white shadow-lg">
       {/* Top contact bar */}
-      <div className="bg-navy-900 text-slate-200 text-xs sm:text-[13px]">
+      <div className="bg-gradient-to-r from-[#FFB07A]/60 via-[#FFD1A6]/60 to-[#6BCF8B]/60 text-white text-xs sm:text-[13px]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-6">
             <a
               href="mailto:info@india-iecregistration.org"
-              className="flex items-center gap-2 hover:text-white transition-colors"
+              className="flex items-center gap-2 hover:text-orange-100 transition-colors"
             >
-              <FaEnvelope className="text-orange-400 text-[13px]" />
+              <FaEnvelope className="text-[#FF671F] text-[13px]" />
               info@foodindia-registration.org
             </a>
             <a
               href="tel:+919211037448"
-              className="flex items-center gap-2 hover:text-white transition-colors"
+              className="flex items-center gap-2 hover:text-orange-100 transition-colors"
             >
-              <FaPhoneAlt className="text-orange-400 text-[12px]" />
+              <FaPhoneAlt className="text-[#FF671F] text-[12px]" />
               +91-9211037448
             </a>
           </div>
@@ -34,18 +34,18 @@ export default function HeaderTop({ handleScroll }) {
             <Link
               to="#benefits"
               onClick={(e) => handleScroll(e, "#benefits")}
-              className="hover:text-white transition-colors"
+              className="hover:text-[#FFECD1] transition-colors"
             >
               Benefits
             </Link>
             <Link
               to="#faq"
               onClick={(e) => handleScroll(e, "#faq")}
-              className="hover:text-white transition-colors"
+              className="hover:text-[#FFECD1] transition-colors"
             >
               FAQs
             </Link>
-            <Link to="/contact" className="hover:text-white transition-colors">
+            <Link to="/contact" className="hover:text-[#FFECD1] transition-colors">
               Contact Us
             </Link>
           </div>
@@ -53,13 +53,13 @@ export default function HeaderTop({ handleScroll }) {
       </div>
 
       {/* Notice ticker */}
-      <div className="bg-orange-50 border-b border-orange-100">
+      <div className="bg-gradient-to-r from-[#FF671F] via-[#FF8C3A] to-[#138808] border-b border-white/20 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3">
-          <span className="shrink-0 rounded bg-orange-600 px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white">
+          <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FF671F]">
             Notice
           </span>
           <div className="marquee-container relative flex-1 overflow-hidden">
-            <div className="marquee inline-flex whitespace-nowrap text-xs sm:text-sm font-medium text-orange-900">
+            <div className="marquee inline-flex whitespace-nowrap text-xs sm:text-sm font-medium text-white">
               <span className="mx-10">{NOTICE_TEXT}</span>
               <span className="mx-10">{NOTICE_TEXT}</span>
             </div>
@@ -68,7 +68,7 @@ export default function HeaderTop({ handleScroll }) {
       </div>
 
       {/* Logo + Title + Swach */}
-      <div className="border-b border-slate-200">
+      <div className="border-b border-white/40">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8">
             <Link
@@ -81,11 +81,11 @@ export default function HeaderTop({ handleScroll }) {
                 className="shrink-0 h-16 sm:h-20 lg:h-24 w-auto object-contain"
               />
 
-              <div className="sm:border-l sm:border-slate-200 sm:pl-6">
-                <h1 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold tracking-tight leading-tight text-navy-900">
+              <div className="sm:border-l sm:border-white/40 sm:pl-6">
+                <h1 className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-extrabold tracking-tight leading-tight text-white drop-shadow-lg">
                   INDIA'S FOOD SAFETY LICENSE CONSULTANCY ONLINE PORTAL
                 </h1>
-                <p className="mt-1 text-xs sm:text-sm lg:text-base font-semibold text-slate-600">
+                <p className="mt-1 text-xs sm:text-sm lg:text-base font-semibold text-white/90">
                   भारतीय खाद्य सुरक्षा लाइसेंस कंसल्टेंसी ऑनलाइन पोर्टल
                 </p>
               </div>

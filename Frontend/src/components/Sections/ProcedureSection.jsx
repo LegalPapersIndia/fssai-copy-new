@@ -44,11 +44,11 @@ export default function ProcedureSection() {
       <div className="w-full">
         {/* Heading */}
         <div className="text-center mb-10 md:mb-14">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight max-w-4xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight max-w-4xl mx-auto">
             Easy 4-Step Process to Get Your Certificate
           </h2>
-          <span className="mx-auto mt-4 block h-1 w-16 rounded-full bg-orange-500"></span>
-          <p className="mt-5 text-base md:text-lg text-slate-600 max-w-3xl mx-auto">
+          <span className="mx-auto mt-4 block h-1 w-16 rounded-full bg-gradient-to-r from-green-500 to-orange-500"></span>
+          <p className="mt-5 text-base md:text-lg text-gray-700 max-w-3xl mx-auto">
             Apply for your Food Certificate online with a simple and hassle-free process.
           </p>
         </div>
@@ -59,11 +59,11 @@ export default function ProcedureSection() {
             {steps.map((step, index) => (
               <div
                 key={step.number}
-                className="group relative bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+                className="group relative bg-white rounded-2xl border border-orange-100 shadow-sm p-6 md:p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
               >
                 {/* Icon */}
                 <div className="relative mx-auto mb-6 w-fit">
-                  <div className="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-navy-800 flex items-center justify-center shadow-md mx-auto ring-4 ring-navy-100">
+                  <div className="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-gradient-to-br from-orange-500 via-orange-300 to-green-400 flex items-center justify-center shadow-md mx-auto ring-4 ring-orange-100/60">
                     <img
                       src={step.imageSrc}
                       alt={`Step ${step.number} - ${step.title}`}
@@ -72,25 +72,25 @@ export default function ProcedureSection() {
                   </div>
 
                   {/* Step Number */}
-                  <div className="absolute -top-2 -right-2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-orange-600 text-white flex items-center justify-center font-bold text-sm md:text-base shadow ring-2 ring-white">
+                  <div className="absolute -top-2 -right-2 w-8 h-8 md:w-9 md:h-9 rounded-full bg-white text-orange-500 flex items-center justify-center font-bold text-sm md:text-base shadow ring-2 ring-orange-400">
                     {step.number}
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg md:text-xl font-bold text-navy-900 mb-2 text-center tracking-tight">
+                <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 text-center tracking-tight">
                   {step.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-slate-600 text-center text-sm md:text-base leading-relaxed">
+                <p className="text-gray-600 text-center text-sm md:text-base leading-relaxed">
                   {step.description}
                 </p>
 
                 {/* Arrow */}
                 {index < steps.length - 1 && (
                   <div className="hidden lg:block absolute top-1/2 -right-[42px] w-9 h-9 -translate-y-1/2 z-20">
-                    <div className="w-full h-full rounded-full bg-white border border-slate-200 text-orange-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                    <div className="w-full h-full rounded-full bg-gradient-to-r from-orange-400 to-orange-500 border border-white/60 text-white flex items-center justify-center font-bold text-lg shadow-sm">
                       →
                     </div>
                   </div>
@@ -102,10 +102,10 @@ export default function ProcedureSection() {
 
         {/* Bottom Info */}
         <div className="text-center mt-10 md:mt-14">
-          <p className="text-slate-700 text-base md:text-lg font-medium">
-            Most applications are processed in <span className="text-orange-600 font-bold">3-7 working days</span>.
+          <p className="text-gray-700 text-base md:text-lg font-medium">
+            Most applications are processed in <span className="text-orange-500 font-bold">3-7 working days</span>.
           </p>
-          <p className="mt-1 text-slate-500 text-sm md:text-base">
+          <p className="mt-1 text-gray-500 text-sm md:text-base">
             100% online – No office visit required
           </p>
         </div>

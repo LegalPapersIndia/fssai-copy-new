@@ -62,17 +62,17 @@ function ProtectedRoute({ children }) {
 // ✅ Private Consultancy Marquee
 function PrivateConsultancyMarquee() {
   return (
-    <div className="bg-navy-50 border-b border-navy-100 text-navy-800">
+    <div className="bg-gradient-to-r from-green-700 to-teal-800 border-b border-teal-800 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-3">
-        <FaInfoCircle className="shrink-0 text-orange-600" size={14} />
+        <FaInfoCircle className="shrink-0 text-orange-400" size={14} />
         <div className="marquee-container relative flex-1 overflow-hidden">
           <div className="marquee inline-flex whitespace-nowrap text-xs sm:text-sm font-medium tracking-wide">
             <span className="mx-12">
-              This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASQUES</b> . Portal fees are consultancy in
+              This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASRISE LEGALPAPERS MANAGEMENT PRIVATE LIMITED</b> . Portal fees are consultancy in
               nature.
             </span>
             <span className="mx-12">
-              This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASQUES</b> . Portal fees are consultancy in
+              This is a private consultancy self-registration portal for Food Certificate Owned by <b>EASRISE LEGALPAPERS MANAGEMENT PRIVATE LIMITED</b> . Portal fees are consultancy in
               nature.
             </span>
           </div>
@@ -97,7 +97,7 @@ function BackToTop() {
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-navy-900 text-white shadow-lg ring-1 ring-white/10 transition-all duration-300 hover:bg-orange-600 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-orange-400"
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-teal-600 text-white shadow-lg ring-1 ring-white/10 transition-all duration-300 hover:from-teal-600 hover:to-green-700 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-orange-400"
     >
       <FaArrowUp size={16} />
     </button>
@@ -109,7 +109,7 @@ function AppContent() {
   const isHome = location.pathname === "/";
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <ClearStorageOnLoad />
       <TopBar />
 
@@ -211,7 +211,7 @@ function AppContent() {
             path="*"
             element={
               <div className="min-h-[60vh] flex items-center justify-center px-4">
-                <h1 className="text-3xl md:text-5xl font-extrabold text-navy-900 text-center tracking-tight">
+                <h1 className="text-3xl md:text-5xl font-extrabold text-gray-700 text-center tracking-tight">
                   404 — Page Not Found
                 </h1>
               </div>
